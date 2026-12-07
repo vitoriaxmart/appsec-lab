@@ -13,7 +13,7 @@ PAGE = '''
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>AppSec Lab</title>
+    <title>AppSec Lab Xmart</title>
 
     <style>
         * {
@@ -401,15 +401,16 @@ PAGE = '''
         <section class="hero">
 
             <div class="badge">
-                ✦ AppSec Lab
+                ✦ AppSec Lab Xmart
             </div>
 
             <h1>
-                Meu laboratório de segurança
+                Ambiente de estudos para XGuardian, análises e tarefas de AppSec.
+            
             </h1>
 
             <p>
-                Organize estudos, análises e tarefas
+                Ambiente de estudos XGuardian, análises e tarefas
                 do seu ambiente de AppSec.
             </p>
 
