@@ -5,3 +5,5 @@ Realizado: criação de aplicação simples, manifesto de dependências, testes 
 Dúvidas para investigar: como o SCA distingue dependências diretas e transitivas? Como a ferramenta determina alcance e prioridade? Como registrar evidências de uma correção sem perder o baseline?
 
 Pendências: executar build e instalação no ambiente autorizado; confirmar árvore instalada; executar pip-audit e ferramentas corporativas; salvar evidências; registrar resultados reais no chamado. Não foi realizado teste de exploração. Não foi criado repositório remoto nem atualizado GLPI.
+
+Validação na preparação: compilação sintática de app.py e test_app.py concluída. Testes funcionais bloqueados por ausência de Flask no ambiente de criação (ModuleNotFoundError). Build Docker e auditoria ainda não executados.
