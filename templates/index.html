@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AppSec Lab Xmart</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">X</div>
+
+            <div class="brand-text">
+                <strong>AppSec Lab</strong>
+                <span>Xmart Solutions</span>
+            </div>
+        </div>
+
+        <nav class="menu">
+
+            <p class="menu-title">LABORATÓRIO</p>
+
+            <a href="{{ url_for('index') }}" class="menu-item active">
+                Dashboard
+            </a>
+
+            <a href="#tarefas" class="menu-item">
+                Tarefas
+            </a>
+
+            
+            <a href="{{ url_for('seguranca') }}" class="menu-item">
+                Segurança
+        </a>
+
+        
+           <a href="{{ url_for('diagnostico') }}" class="menu-item">
+             Diagnóstico
+         </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="server-indicator">
+                <span class="server-dot"></span>
+
+                <div>
+                    <strong>Servidor local</strong>
+                    <small>127.0.0.1:5000</small>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <main class="content">
+
+        <header class="topbar">
+
+            <div>
+                <p class="breadcrumb">
+                    Workspace / Dashboard
+                </p>
+
+                <h1>
+                    Security Playground
+                </h1>
+
+                <p class="subtitle">
+                    Ambiente educacional para estudos de
+                    Application Security.
+                </p>
+            </div>
+
+            <div class="environment-badge">
+                Ambiente local
+            </div>
+
+        </header>
+
+
+        <section class="welcome-card">
+
+            <div>
+
+                <span class="welcome-label">
+                    APPSEC LAB XMART
+                </span>
+
+                <h2>
+                    Laboratório de segurança de aplicações
+                </h2>
+
+                <p>
+                    Utilize este ambiente para estudar dependências,
+                    vulnerabilidades e conceitos relacionados a
+                    SCA, XGuardian e Sonatype.
+                </p>
+
+            </div>
+
+            <div class="welcome-decoration">
+                ✦
+            </div>
+
+        </section>
+
+
+        <section class="metrics" id="seguranca">
+
+            <article class="metric-card">
+
+                <span class="metric-label">
+                    Pacotes afetados
+                </span>
+
+                <strong class="metric-value">
+                  {{ security.affected_packages|default('—') }}
+                </strong>
+
+             <small>
+                  Pacotes com vulnerabilidades
+            </small>
+
+            </article>
+
+
+            <article class="metric-card">
+
+                <span class="metric-label">
+                    Vulnerabilidades
+                </span>
+
+               <strong class="metric-value security-danger">
+              {{ security.vulnerabilities|default('—') }}
+              </strong>
+
+<small>
+    Achados pelo pip-audit
+</small>
+            </article>
+
+
+            <article class="metric-card">
+
+                <span class="metric-label">
+                    Vulnerabilidades
+                </span>
+
+                <strong class="metric-value">
+                    —
+                </strong>
+
+                <small>
+                    Relatório local do pip-audit
+                </small>
+
+            </article>
+
+
+            <article class="metric-card">
+
+                <span class="metric-label">
+                    Ambiente
+                </span>
+
+                <strong class="metric-value status-ok">
+                    Local
+                </strong>
+
+                <small>
+                    Uso educacional
+                </small>
+
+            </article>
+
+        </section>
+
+
+        <section class="workspace-grid">
+
+            <article class="panel tasks-panel" id="tarefas">
+
+                <div class="panel-header">
+
+                    <div>
+                        <span class="panel-label">
+                            WORKSPACE
+                        </span>
+
+                        <h2>
+                            Minhas tarefas
+                        </h2>
+                    </div>
+
+                    <span class="task-count">
+                        {{ tasks|length }} cadastrada(s)
+                    </span>
+
+                </div>
+
+
+                <form method="post" class="task-form">
+
+                    <input
+                        type="text"
+                        name="task"
+                        aria-label="Nova tarefa"
+                        placeholder="Ex.: analisar dependências vulneráveis"
+                        maxlength="{{ max_task_length }}"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit">
+                        Adicionar
+                    </button>
+
+                </form>
+                {% if error %}
+                    <p class="form-error" role="alert">{{ error }}</p>
+                {% endif %}
+
+
+                <div class="task-list">
+
+                    {% if tasks %}
+
+                        {% for task in tasks %}
+
+                            <div class="task-item">
+
+                                <span class="task-dot"></span>
+
+                                <span>
+                                    {{ task }}
+                                </span>
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <div class="empty-state">
+
+                            <div class="empty-icon">
+                                ♡
+                            </div>
+
+                            <strong>
+                                Tudo organizado por aqui
+                            </strong>
+
+                            <span>
+                                Adicione uma tarefa para iniciar
+                                os estudos no laboratório.
+                            </span>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </article>
+
+
+            <aside class="panel lab-panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <span class="panel-label">
+                            AMBIENTE
+                        </span>
+
+                        <h2>
+                            Sobre o laboratório
+                        </h2>
+                    </div>
+
+                </div>
+
+
+                <div class="info-list">
+
+                    <div class="info-item">
+                        <span>Backend</span>
+                        <strong>Python / Flask</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <span>Análise</span>
+                        <strong>SCA</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <span>Ferramentas previstas</span>
+                        <strong>Sonatype / XGuardian</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <span>Execução</span>
+                        <strong>Local</strong>
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+
+        <footer class="footer">
+
+            <span>
+                AppSec Lab Xmart • Ambiente educacional
+            </span>
+
+            <span class="footer-status">
+                <span class="server-dot"></span>
+                Servidor local ativo
+            </span>
+
+        </footer>
+
+    </main>
+
+</body>
+</html>

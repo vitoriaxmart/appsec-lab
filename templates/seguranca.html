@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Segurança | AppSec Lab Xmart</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">X</div>
+
+            <div class="brand-text">
+                <strong>AppSec Lab</strong>
+                <span>Xmart Solutions</span>
+            </div>
+        </div>
+
+        <nav class="menu">
+
+            <p class="menu-title">LABORATÓRIO</p>
+
+            <a href="{{ url_for('index') }}" class="menu-item">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('index', _anchor='tarefas') }}" class="menu-item">
+                Tarefas
+            </a>
+
+            <a href="{{ url_for('seguranca') }}" class="menu-item active">
+                Segurança
+            </a>
+
+            <a href="{{ url_for('diagnostico') }}" class="menu-item">
+                Diagnóstico
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="server-indicator">
+
+                <span class="server-dot"></span>
+
+                <div>
+                    <strong>Servidor local</strong>
+                    <small>127.0.0.1:5000</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <main class="content">
+
+        <header class="topbar">
+
+            <div>
+
+                <p class="breadcrumb">
+                    Workspace / Segurança
+                </p>
+
+                <h1>
+                    Central de Segurança
+                </h1>
+
+                <p class="subtitle">
+                    Análise de componentes e vulnerabilidades
+                    do AppSec Lab.
+                </p>
+
+            </div>
+
+            <div class="environment-badge">
+                SCA
+            </div>
+
+        </header>
+
+
+        <section class="welcome-card">
+
+            <div>
+
+                <span class="welcome-label">
+                    SOFTWARE COMPOSITION ANALYSIS
+                </span>
+
+                <h2>
+                    Segurança das dependências
+                </h2>
+
+                <p>
+                    Este laboratório utiliza dependências com versões
+                    preservadas para permitir estudos de vulnerabilidades,
+                    análise de composição de software e futuras comparações
+                    de remediação.
+                </p>
+
+            </div>
+
+            <div class="welcome-decoration">
+                ◈
+            </div>
+
+        </section>
+
+
+        <section class="metrics">
+
+            <article class="metric-card">
+
+                <span class="metric-label">
+                    Vulnerabilidades encontradas
+                </span>
+
+                <strong class="metric-value security-danger">
+                    {{ security.vulnerabilities|default('—') }}
+                </strong>
+
+                <small>
+                    Relatório pip-audit {{ security.state }}
+                </small>
+
+            </article>
+
+
+            <article class="metric-card">
+
+                <span class="metric-label">
+                    Pacotes afetados
+                </span>
+
+                <strong class="metric-value">
+                    {{ security.affected_packages|default('—') }}
+                </strong>
+
+                <small>
+                    Componentes com achados
+                </small>
+
+            </article>
+
+
+            <article class="metric-card">
+
+                <span class="metric-label">
+                    Tipo de análise
+                </span>
+
+                <strong class="metric-value">
+                    SCA
+                </strong>
+
+                <small>
+                    Dependências de terceiros
+                </small>
+
+            </article>
+
+
+            <article class="metric-card">
+
+                <span class="metric-label">
+                    Baseline
+                </span>
+
+                <strong class="metric-value status-ok">
+                    baseline-v1
+                </strong>
+
+                <small>
+                    Referência do laboratório
+                </small>
+
+            </article>
+
+        </section>
+
+
+        <section class="security-grid">
+
+            <article class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span class="panel-label">
+                            COMPONENTES
+                        </span>
+
+                        <h2>
+                            Pacotes com achados no relatório
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                {% if security.state != 'disponível' %}
+                    <p>Relatório {{ security.state }}. Consulte as instruções do laboratório para gerar o JSON.</p>
+                {% else %}
+                    {% if security.skipped %}
+                        <p>{{ security.skipped }} componente(s) sem análise no relatório.</p>
+                    {% endif %}
+                    <div class="vulnerability-list">
+                        {% for package in security.packages %}
+                            <div class="vulnerability-item">
+                                <div>
+                                    <div class="vulnerability-title">{{ package.name }}</div>
+                                    <span>Versão analisada: {{ package.version }}</span>
+                                </div>
+                                <span>{{ package.findings }} achado(s)</span>
+                            </div>
+                        {% else %}
+                            <p>O relatório não registra achados para os componentes analisados.</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </article>
+
+
+            <aside class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <span class="panel-label">
+                            LABORATÓRIO
+                        </span>
+
+                        <h2>
+                            Estratégia de análise
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-list">
+
+                    <div class="info-item">
+                        <span>Scanner inicial</span>
+                        <strong>pip-audit</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <span>Análise</span>
+                        <strong>SCA</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <span>Próxima ferramenta</span>
+                        <strong>Sonatype</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <span>Comparação</span>
+                        <strong>XGuardian</strong>
+                    </div>
+
+                    <div class="info-item">
+                        <span>Relatório local</span>
+                        <strong>{{ security.state|capitalize }}</strong>
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+
+        <section class="panel security-explanation">
+
+            <div class="panel-header">
+
+                <div>
+
+                    <span class="panel-label">
+                        CONCEITO
+                    </span>
+
+                    <h2>
+                        O que estamos analisando?
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="security-concepts">
+
+                <article>
+                    <strong>Dependência direta</strong>
+
+                    <p>
+                        Biblioteca adicionada diretamente ao projeto
+                        pelo desenvolvedor.
+                    </p>
+                </article>
+
+
+                <article>
+                    <strong>Dependência transitiva</strong>
+
+                    <p>
+                        Biblioteca instalada porque outra dependência
+                        precisa dela.
+                    </p>
+                </article>
+
+
+                <article>
+                    <strong>SCA</strong>
+
+                    <p>
+                        Processo utilizado para identificar componentes
+                        de terceiros, versões e riscos conhecidos.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <footer class="footer">
+
+            <span>
+                AppSec Lab Xmart • Segurança
+            </span>
+
+            <span class="footer-status">
+                <span class="server-dot"></span>
+                Referência de comparação: baseline-v1
+            </span>
+
+        </footer>
+
+    </main>
+
+</body>
+</html>

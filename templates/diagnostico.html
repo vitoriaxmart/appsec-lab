@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Diagnóstico | AppSec Lab Xmart</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">X</div>
+
+            <div class="brand-text">
+                <strong>AppSec Lab</strong>
+                <span>Xmart Solutions</span>
+            </div>
+        </div>
+
+        <nav class="menu">
+            <p class="menu-title">LABORATÓRIO</p>
+
+            <a href="{{ url_for('index') }}" class="menu-item">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('index', _anchor='tarefas') }}" class="menu-item">
+                Tarefas
+            </a>
+
+            <a href="{{ url_for('seguranca') }}" class="menu-item">
+                Segurança
+            </a>
+
+            <a href="{{ url_for('diagnostico') }}" class="menu-item active">
+                Diagnóstico
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="server-indicator">
+                <span class="server-dot"></span>
+
+                <div>
+                    <strong>Servidor local</strong>
+                    <small>127.0.0.1:5000</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+
+    <main class="content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">
+                    Workspace / Diagnóstico
+                </p>
+
+                <h1>
+                    Status da aplicação
+                </h1>
+
+                <p class="subtitle">
+                    Verificação do ambiente local do AppSec Lab.
+                </p>
+            </div>
+
+            <div class="environment-badge">
+                Health Check
+            </div>
+        </header>
+
+
+        <section class="welcome-card">
+
+            <div>
+                <span class="welcome-label">
+                    DIAGNÓSTICO
+                </span>
+
+                <h2>
+                    Aplicação operacional
+                </h2>
+
+                <p>
+                    Esta página mostra os mesmos dados de status que o endpoint técnico.
+                    Para consultar a resposta HTTP, abra o endpoint abaixo.
+                </p>
+            </div>
+
+            <div class="welcome-decoration">
+                ✓
+            </div>
+
+        </section>
+
+
+        <section class="metrics">
+
+            <article class="metric-card">
+                <span class="metric-label">
+                    Servidor
+                </span>
+
+                <strong class="metric-value status-ok">
+                    Online
+                </strong>
+
+                <small>
+                    Flask em execução
+                </small>
+            </article>
+
+
+            <article class="metric-card">
+                <span class="metric-label">
+                    Método
+                </span>
+
+                <strong class="metric-value">
+                    {{ health.method }}
+                </strong>
+
+                <small>
+                    Endpoint /status
+                </small>
+            </article>
+
+
+            <article class="metric-card">
+                <span class="metric-label">
+                    Host
+                </span>
+
+                <strong class="metric-value">
+                    Local
+                </strong>
+
+                <small>
+                    127.0.0.1
+                </small>
+            </article>
+
+
+            <article class="metric-card">
+                <span class="metric-label">
+                    Porta
+                </span>
+
+                <strong class="metric-value">
+                    5000
+                </strong>
+
+                <small>
+                    Ambiente de laboratório
+                </small>
+            </article>
+
+        </section>
+
+
+        <section class="panel">
+
+            <div class="panel-header">
+                <div>
+                    <span class="panel-label">
+                        ENDPOINT TÉCNICO
+                    </span>
+
+                    <h2>
+                        Resposta do health check
+                    </h2>
+                </div>
+            </div>
+
+
+            <div class="diagnostic-box">
+
+                <div class="diagnostic-row">
+                    <span>Status</span>
+                    <strong class="status-ok">
+                        {{ health.status }}
+                    </strong>
+                </div>
+
+                <div class="diagnostic-row">
+                    <span>Método</span>
+                    <strong>
+                        {{ health.method }}
+                    </strong>
+                </div>
+
+                <div class="diagnostic-row">
+                    <span>Endpoint</span>
+                    <strong>
+                        <a href="{{ url_for('status') }}">{{ url_for('status') }}</a>
+                    </strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer class="footer">
+            <span>
+                AppSec Lab Xmart • Diagnóstico
+            </span>
+
+            <span class="footer-status">
+                <span class="server-dot"></span>
+                Servidor local ativo
+            </span>
+        </footer>
+
+    </main>
+
+</body>
+</html>

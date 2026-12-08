@@ -1,4 +1,10 @@
-# Registro de atividade — 07/12/2026
+# Registro de atividade
+
+## Dashboard — 08/12/2026
+
+O laboratório passou a ter páginas de dashboard, segurança e diagnóstico. A interface de segurança consome um relatório JSON local do pip-audit. A presença do relatório não identifica automaticamente o commit auditado, o ambiente ou a data da análise. A página de diagnóstico compartilha os dados de `/status` e oferece um link para consultar o endpoint. As integrações com Sonatype e XGuardian continuam previstas.
+
+## Preparação inicial — 07/12/2026
 
 Realizado: criação de aplicação simples, manifesto de dependências, testes funcionais, instruções de isolamento, pesquisa de três CVEs em avisos públicos e preparação do versionamento Git.
 
