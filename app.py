@@ -2,7 +2,7 @@ import json
 import logging
 from pathlib import Path
 
-import requests
+
 from flask import Flask, redirect, render_template, request, url_for
 
 
@@ -101,8 +101,7 @@ def seguranca():
 
 
 def status_details():
-    prepared = requests.Request("GET", "http://127.0.0.1:5000/").prepare()
-    return {"status": "ok", "method": prepared.method}
+    return {"status": "ok", "method": "GET"}
 
 
 @app.get("/status")
