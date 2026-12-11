@@ -1,0 +1,25 @@
+name: CI do AppSec Lab
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Construir a imagem Docker
+        run: docker build -t appsec-lab:ci .
+
+      - name: Conferir dependências e rodar testes
+        run: |
+          docker run --rm --network none appsec-lab:ci \
+            sh -c 'python -m pip check && python -m unittest -v'
